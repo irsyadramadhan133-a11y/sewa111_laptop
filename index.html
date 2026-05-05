@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaptopRent - Management System</title>
+    <style>
+        /* CSS STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-style: italic;
+            font-weight: bold;
+            font-size: 24px;
+            color: #2563eb;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info span {
+            font-weight: bold;
+            display: block;
+        }
+
+        .logout-btn {
+            color: #ef4444;
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .container {
+            padding: 40px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* CARD STYLING */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 180px;
+            background-color: #f0f0f0;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            color: #1e3a8a;
+        }
+
+        .specs {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 20px;
+            height: 32px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #2563eb;
+            font-size: 16px;
+        }
+
+        .btn-sewa {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .btn-sewa:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">LaptopRent</div>
+        <div class="user-info">
+            <span id="username">MUKHLISIN</span>
+            <a href="#" class="logout-btn">LOGOUT</a>
+        </div>
+    </header>
+
+    <div class="container" id="laptop-list">
+        </div>
+
+    <script>
+        // DATA LAPTOP
+        // Saya menggunakan URL gambar dari Unsplash agar gambar muncul secara otomatis
+        const laptops = [
+            {
+                id: 1,
+                name: "ROG STRIX G15 #1",
+                specs: "RTX 4060, Ryzen 9",
+                price: 280000,
+                image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 2,
+                name: "THINKPAD CARBON #2",
+                specs: "i7-12th, Carbon Body",
+                price: 150000,
+                image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 3,
+                name: "ZENBOOK PRO #3",
+                specs: "OLED 4K, i5-12th",
+                price: 180000,
+                image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 4,
+                name: "HP VICTUS #4",
+                specs: "GTX 1650, Ryzen 5",
+                price: 125000,
+                image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 5,
+                name: "ACER PREDATOR #5",
+                specs: "RTX 3070, i7-11th",
+                price: 250000,
+                image: "https://images.unsplash.com/photo-1544117518-2b462fef0602?auto=format&fit=crop&q=80&w=500"
+            },
+            {
+                id: 6,
+                name: "MACBOOK PRO M2 #6",
+                specs: "M2 Chip, 16GB RAM",
+                price: 350000,
+                image: "https://images.unsplash.com/photo-1517336714460-457224b5933c?auto=format&fit=crop&q=80&w=500"
+            }
+        ];
+
+        // FUNGSI UNTUK MENAMPILKAN DATA
+        function renderLaptops() {
+            const listElement = document.getElementById('laptop-list');
+            listElement.innerHTML = '';
+
+            laptops.forEach(laptop => {
+                const card = `
+                    <div class="card">
+                        <div class="image-placeholder">
+                            <img src="${laptop.image}" alt="${laptop.name}">
+                        </div>
+                        <h3>${laptop.name}</h3>
+                        <p class="specs">${laptop.specs}</p>
+                        <div class="card-footer">
+                            <span class="price">Rp ${laptop.price.toLocaleString('id-ID')}</span>
+                            <button class="btn-sewa" onclick="handleSewa('${laptop.name}')">SEWA</button>
+                        </div>
+                    </div>
+                `;
+                listElement.innerHTML += card;
+            });
+        }
+
+        // FUNGSI TOMBOL SEWA (Logika tidak diubah, hanya alert sebagai contoh)
+        function handleSewa(name) {
+            alert("Anda memilih untuk menyewa: " + name);
+        }
+
+        // Jalankan fungsi saat halaman dibuka
+        window.onload = renderLaptops;
+    </script>
+</body>
+</html>
